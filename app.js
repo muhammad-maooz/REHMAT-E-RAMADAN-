@@ -61,6 +61,7 @@ const fresh = () => ({
 function readStore(){try{return JSON.parse(localStorage.getItem(STORE_KEY)||'null')}catch{return null}}
 const saved = readStore();
 const state = Object.assign(fresh(), saved || {});
+state.language = 'en';
 state.location = Object.assign({}, DEFAULT_LOCATION, saved?.location || {});
 state.manualTimes = Object.assign(fresh().manualTimes, saved?.manualTimes || {});
 state.goals = state.goals || {}; state.notes = state.notes || {}; state.pagesByDate = state.pagesByDate || {};
