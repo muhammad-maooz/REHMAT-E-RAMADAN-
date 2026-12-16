@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#102e27">
+  <meta name="description" content="REHMAT E-RAMADAN — a simple, free Ramadan companion for prayer, Quran, Tasbeeh, fasting, duas and daily worship.">
+  <title>REHMAT E-RAMADAN | Your Ramadan Companion</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="REHMAT E-RAMADAN home"><span class="brand-mark">☾</span><span class="brand-name">REHMAT <b>E-RAMADAN</b><small>YOUR RAMADAN COMPANION</small></span></a>
+    <div class="top-actions">
+      <span class="connection-pill"><i id="connectionDot"></i><span id="connectionText">Connecting…</span></span>
+      <button class="icon-button" id="themeBtn" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">◐</button>
+      <button class="language-button" id="languageBtn" type="button" aria-label="Change language">اردو</button>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="heroEyebrow">A LITTLE MORE MEANING IN EVERY DAY</span></div>
+        <h1 data-i18n="heroTitle">Make this Ramadan<br><em>your most meaningful.</em></h1>
+        <p class="hero-lead" data-i18n="heroLead">Prayer, Quran, remembrance and everyday planning — together in one simple place.</p>
+        <div class="hero-actions"><button class="button button-gold" data-nav="prayer" data-i18n="viewSchedule">View today's schedule <span>↗</span></button><span class="hero-note"><i></i><span data-i18n="freeNote">Free • No account • Saves on your device</span></span></div>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="art-orbit orbit-a"></div><div class="art-orbit orbit-b"></div><div class="art-moon">☾</div><span class="art-star star-a">✦</span><span class="art-star star-b">✧</span><span class="art-star star-c">·</span><div class="art-caption">A MONTH OF<br><b>BARAKAH</b></div></div>
+      <div class="hero-foot"><span data-i18n="heroFootLeft">YOUR SPACE FOR SPIRITUAL GROWTH</span><span data-i18n="heroFootRight">ONE DAY AT A TIME</span></div>
+    </section>
+
+    <section class="date-toolbar panel">
+      <div class="date-intro"><span class="small-label" data-i18n="selectedDate">SELECTED DATE</span><strong id="selectedDateLabel">Loading date…</strong><span id="hijriLabel" class="hijri-label">Finding Islamic date…</span></div>
+      <div class="date-controls"><label for="datePicker" data-i18n="chooseDate">Choose a date</label><input id="datePicker" type="date"><button id="todayBtn" class="button button-small button-outline" type="button" data-i18n="today">Today</button></div>
+    </section>
+
+    <section class="prayer-hero panel" aria-labelledby="prayerHeroTitle">
+      <div class="prayer-hero-copy"><div class="eyebrow light"><span class="eyebrow-line"></span><span data-i18n="dailyPrayer">YOUR DAILY PRAYER TIMES</span></div><h2 id="prayerHeroTitle" data-i18n="stayConnected">Stay connected<br><em>through every prayer.</em></h2><p id="prayerLocation">Peshawar, Pakistan</p><button class="text-link light-link" data-nav="prayer" data-i18n="managePrayer">Manage prayer settings ↗</button></div>
+      <div class="next-prayer"><span class="next-kicker"><i></i><span data-i18n="nextPrayer">NEXT PRAYER</span></span><strong id="nextPrayerTime">--:--</strong><b id="nextPrayerName">Loading…</b><span id="prayerCountdown" class="countdown">Loading prayer schedule…</span></div>
+      <div id="prayerSummary" class="prayer-summary"><div class="loading-line">Loading prayer times…</div></div>
+      <div class="fasting-countdowns"><div><span data-i18n="sehriCountdownTitle">SEHRI ENDS IN</span><strong id="sehriCountdown">--</strong></div><div><span data-i18n="iftarCountdownTitle">IFTAR IN</span><strong id="iftarCountdown">--</strong></div></div>
+      <div class="prayer-footnote" id="prayerFootnote" data-i18n="prayerCaution">Calculated timings are estimates. Always confirm Sehri, Iftar and prayer times with your local mosque.</div>
+    </section>
+
+    <section class="stats-grid" aria-label="Your progress">
+      <article class="stat-card"><div class="stat-top"><span data-i18n="fastingProgress">FASTING PROGRESS</span><span>☼</span></div><strong id="fastStat">0 <small>/ 30</small></strong><div class="progress-track"><i id="fastProgress"></i></div><p data-i18n="fastsCompleted">Fasts marked complete</p></article>
+      <article class="stat-card"><div class="stat-top"><span data-i18n="quranProgress">QURAN PROGRESS</span><span>۞</span></div><strong id="quranStat">0 <small>/ 604</small></strong><div class="progress-track"><i id="quranProgress"></i></div><p data-i18n="pagesRead">Pages recorded</p></article>
+      <article class="stat-card"><div class="stat-top"><span data-i18n="dailyWorship">DAILY WORSHIP</span><span>✧</span></div><strong id="goalStat">0 <small>/ 6</small></strong><div class="progress-track"><i id="goalProgress"></i></div><p data-i18n="goalsDone">Daily goals completed</p></article>
+      <article class="stat-card stat-feature"><div class="stat-top"><span data-i18n="ramadanCountdown">RAMADAN COUNTDOWN</span><span>☾</span></div><strong id="ramadanCountdown">—</strong><p id="ramadanStatus" data-i18n="ramadanEstimate">Estimated from the calculated Hijri calendar</p><button class="text-link" id="ramadanSettingsBtn" data-i18n="setRamadanDate">Set / correct Ramadan date →</button></article>
+    </section>
+
+    <nav class="main-nav" aria-label="Main sections">
+      <button class="nav-button active" data-page="dashboard"><span>⌂</span><b data-i18n="navHome">Home</b></button>
+      <button class="nav-button" data-page="prayer"><span>◷</span><b data-i18n="navPrayer">Prayer</b></button>
+      <button class="nav-button" data-page="quran"><span>۞</span><b data-i18n="navQuran">Quran</b></button>
+      <button class="nav-button" data-page="tasbeeh"><span>◉</span><b data-i18n="navTasbeeh">Tasbeeh</b></button>
+      <button class="nav-button" data-page="worship"><span>✓</span><b data-i18n="navWorship">Worship</b></button>
+      <button class="nav-button" data-page="duas"><span>✧</span><b data-i18n="navDuas">Duas</b></button>
+      <button class="nav-button" data-page="tools"><span>◇</span><b data-i18n="navTools">Tools</b></button>
+    </nav>
+
+    <section class="page active" id="page-dashboard">
+      <div class="section-heading"><div><div class="eyebrow" data-i18n="dailySpace">YOUR DAILY SPACE</div><h2 data-i18n="todayAtGlance">Today at a glance</h2></div><span class="soft-chip" id="dayStatus">Your day, your pace</span></div>
+      <div class="dashboard-grid">
+        <article class="panel daily-panel"><div class="panel-heading"><div><div class="eyebrow" data-i18n="dailyChecklist">DAILY CHECKLIST</div><h3 data-i18n="smallSteps">Small steps, sincere intentions.</h3></div><span class="soft-chip" data-i18n="savedHere">Saved on this device</span></div><div id="dashboardGoals" class="goal-list"></div><button class="text-link" data-nav="worship" data-i18n="openWorship">Open worship tracker →</button></article>
+        <article class="panel intention-panel"><div class="eyebrow" data-i18n="yourIntention">YOUR INTENTION</div><h3 data-i18n="beginWithIntention">Begin with a good intention.</h3><p id="intentionPreview">Make today a little better than yesterday.</p><button class="button button-outline" data-nav="tools" data-i18n="writeIntention">Write an intention</button></article>
+      </div>
+      <div class="section-heading compact-heading"><div><div class="eyebrow" data-i18n="quickAccess">QUICK ACCESS</div><h2 data-i18n="makeTimeForWhatMatters">Make time for what matters</h2></div></div>
+      <div class="quick-grid">
+        <button class="quick-card" data-nav="quran"><span class="quick-icon">۞</span><b data-i18n="readQuran">Read the Quran</b><small data-i18n="quranQuickDesc">Arabic and translation</small><span class="quick-arrow">↗</span></button>
+        <button class="quick-card" data-nav="tasbeeh"><span class="quick-icon">◉</span><b data-i18n="openTasbeeh">Open Tasbeeh</b><small data-i18n="tasbeehQuickDesc">Count your dhikr</small><span class="quick-arrow">↗</span></button>
+        <button class="quick-card" data-nav="duas"><span class="quick-icon">✧</span><b data-i18n="dailyDuas">Daily duas</b><small data-i18n="duasQuickDesc">Remember and reflect</small><span class="quick-arrow">↗</span></button>
+        <button class="quick-card" data-nav="tools"><span class="quick-icon">⌖</span><b data-i18n="findQibla">Find the Qibla</b><small data-i18n="qiblaQuickDesc">Direction to Makkah</small><span class="quick-arrow">↗</span></button>
+      </div>
+      <div class="two-column">
+        <article class="panel"><div class="panel-heading"><div><div class="eyebrow" data-i18n="todayPrayerSchedule">TODAY'S PRAYER SCHEDULE</div><h3 data-i18n="fiveDailyPrayers">Your five daily prayers</h3></div><button class="text-link" data-nav="prayer" data-i18n="viewAll">View all →</button></div><div id="dashboardPrayer" class="mini-prayer-list"><div class="loading-line">Loading…</div></div></article>
+        <article class="panel quran-resume"><div class="eyebrow" data-i18n="continueReading">CONTINUE READING</div><h3 data-i18n="quranJourney">Your Quran journey</h3><p id="quranResumeText">Continue from your last-read surah.</p><button class="button button-dark" data-nav="quran" data-i18n="continueQuran">Continue Quran <span>↗</span></button></article>
+      </div>
+    </section>
+
+    <section class="page" id="page-prayer">
+      <div class="section-heading"><div><div class="eyebrow" data-i18n="locationAndTimes">LOCATION & DAILY TIMINGS</div><h2 data-i18n="prayerTimes">Prayer times</h2></div><span class="soft-chip" id="methodBadge">Karachi method · Hanafi</span></div>
+      <div class="panel settings-panel">
+        <div class="panel-heading"><div><h3 data-i18n="yourLocation">Your location</h3><p class="muted" data-i18n="locationHelp">We use your location or chosen city to find local prayer times.</p></div><button class="button button-green" id="geoBtn" data-i18n="useMyLocation">Use my location</button></div>
+        <div class="form-grid">
+          <label><span data-i18n="city">City</span><input id="cityInput" type="text" value="Peshawar" placeholder="Peshawar"></label>
+          <label><span data-i18n="country">Country</span><input id="countryInput" type="text" value="Pakistan" placeholder="Pakistan"></label>
+          <label><span data-i18n="calculationMethod">Calculation method</span><select id="methodSelect"><option value="auto" data-i18n="automaticMethod">Automatic (recommended)</option><option value="1" selected>University of Islamic Sciences, Karachi</option><option value="2">ISNA</option><option value="3">Muslim World League</option><option value="4">Umm Al-Qura, Makkah</option><option value="5">Egyptian General Authority</option><option value="13">Diyanet, Turkey</option><option value="15">Moonsighting Committee Worldwide</option></select></label>
+          <label><span data-i18n="asrMethod">Asr calculation</span><select id="schoolSelect"><option value="1" selected data-i18n="hanafi">Hanafi</option><option value="0" data-i18n="shafi">Shafi / Standard</option></select></label>
+        </div>
+        <div class="settings-actions"><button class="button button-dark" id="saveLocationBtn" data-i18n="updatePrayerTimes">Update prayer times</button><span class="hint" id="locationMessage" aria-live="polite"></span></div>
+      </div>
+      <div class="panel schedule-panel"><div class="panel-heading"><div><div class="eyebrow" data-i18n="prayerScheduleFor">PRAYER SCHEDULE FOR</div><h3 id="scheduleDateHeading">Selected date</h3></div><span class="soft-chip" data-i18n="localTime">Local time</span></div><div id="fullPrayerList" class="full-prayer-list"><div class="loading-line">Loading…</div></div><div class="iftar-strip"><div><span data-i18n="sehriEnds">SEHRI ENDS (FAJR)</span><strong id="sehriTime">--:--</strong></div><div><span data-i18n="iftarTime">IFTAR TIME (MAGHRIB)</span><strong id="iftarTimeValue">--:--</strong></div></div>
+        <details class="manual-times"><summary data-i18n="enterMosqueTimes">Enter your local mosque timings manually</summary><p class="hint" data-i18n="manualTimeHelp">Use this when your mosque timetable differs. Manual times are saved on this device and apply until you turn them off.</p><label class="toggle-label"><input id="manualTimesToggle" type="checkbox"><span data-i18n="useManualTimes">Use my manual prayer times</span></label><div id="manualTimesFields" class="manual-grid"></div><button class="button button-small button-green" id="saveManualTimes" data-i18n="saveManualTimes">Save manual timings</button></details>
+      </div>
+      <p class="notice" data-i18n="prayerNotice">Prayer calculations can differ by method, local practice and mosque adjustments. Confirm Fajr, Maghrib, Sehri and Iftar with a trusted local timetable.</p>
+    </section>
+
+    <section class="page" id="page-quran">
+      <div class="section-heading"><div><div class="eyebrow" data-i18n="readListenReflect">READ • LISTEN • REFLECT</div><h2 data-i18n="holyQuran">The Holy Quran</h2></div><span class="soft-chip" data-i18n="quranOfflineNote">Text loads online; reading progress is saved</span></div>
+      <div class="panel quran-panel">
+        <div class="quran-controls"><label><span data-i18n="chooseSurah">Choose surah</span><select id="surahSelect"><option value="1">Loading surahs…</option></select></label><label><span data-i18n="translation">Translation</span><select id="translationSelect"><option value="en.sahih">English — Saheeh International</option><option value="ur.jalandhry">Urdu — Fateh Muhammad Jalandhari</option><option value="en.asad">English — Muhammad Asad</option></select></label><label><span data-i18n="reciter">Reciter</span><select id="reciterSelect"><option value="ar.alafasy">Mishary Rashid Alafasy</option><option value="ar.abdurrahmaansudais">Abdurrahman As-Sudais</option><option value="ar.husary">Mahmoud Khalil Al-Husary</option></select></label></div>
+        <div class="quran-action-row"><button class="button button-green" id="playSurahBtn" data-i18n="listenSurah">Listen to this surah</button><button class="button button-outline" id="bookmarkListBtn" data-i18n="myBookmarks">My bookmarks</button><span id="quranStatus" class="hint" aria-live="polite"></span></div>
+        <audio id="quranAudio" controls preload="none" class="audio-player"></audio>
+        <div class="quran-search"><label for="quranSearchInput" data-i18n="searchQuran">Search Quran translation</label><div><input id="quranSearchInput" type="search" placeholder="Search a word or phrase…"><button class="button button-small button-dark" id="quranSearchBtn" data-i18n="search">Search</button></div></div>
+        <div id="quranSearchResults" class="search-results" hidden></div>
+        <div id="quranReader" class="quran-reader"><div class="empty-state" data-i18n="loadingQuran">Loading the Quran reader…</div></div>
+        <div class="reading-log"><div><strong id="pagesTotal">0</strong><span data-i18n="pagesLogged">pages recorded</span></div><label><span data-i18n="addPagesRead">Add pages read</span><input id="pagesAddInput" type="number" min="1" max="604" value="1"></label><button class="button button-small button-green" id="addPagesBtn" data-i18n="addPages">Add pages</button></div>
+      </div>
+      <p class="notice" data-i18n="translationNotice">Translations are interpretations of meaning, not the Arabic Quran itself or a substitute for tafsir. Quran text and translations are supplied by AlQuran Cloud.</p>
+    </section>
+
+    <section class="page" id="page-tasbeeh">
+      <div class="section-heading"><div><div class="eyebrow" data-i18n="remembrance">REMEMBRANCE OF ALLAH</div><h2 data-i18n="digitalTasbeeh">Digital Tasbeeh</h2></div><span class="soft-chip" data-i18n="savedAutomatically">Saved automatically</span></div>
+      <div class="tasbeeh-layout">
+        <article class="panel tasbeeh-main"><div class="tasbeeh-select-row"><label><span data-i18n="chooseDhikr">Choose a dhikr</span><select id="dhikrSelect"><option value="subhan">SubhanAllah</option><option value="hamd">Alhamdulillah</option><option value="akbar">Allahu Akbar</option><option value="istighfar">Astaghfirullah</option><option value="tahlil">La ilaha illallah</option><option value="salawat">Salawat</option><option value="custom">Custom text</option></select></label><label><span data-i18n="dailyTarget">Target</span><select id="tasbeehTarget"><option value="33">33</option><option value="100" selected>100</option><option value="unlimited">Unlimited</option><option value="custom">Custom target</option></select></label></div>
+          <div id="customDhikrWrap" class="custom-dhikr" hidden><label><span data-i18n="yourDhikr">Your dhikr</span><input id="customDhikrInput" placeholder="Type your dhikr"></label><button class="button button-small button-outline" id="saveCustomDhikr" data-i18n="save">Save</button></div>
+          <div class="tasbeeh-name"><div id="dhikrArabic" class="dhikr-arabic" lang="ar" dir="rtl">سُبْحَانَ اللَّهِ</div><strong id="dhikrTranslit">SubhanAllah</strong><span id="dhikrMeaning">Glory be to Allah</span></div>
+          <button class="counter-button" id="tasbeehTap" type="button" aria-label="Tap to count dhikr"><span class="counter-label" data-i18n="tapToCount">TAP TO COUNT</span><strong id="tasbeehCount">0</strong><span class="counter-target" id="tasbeehTargetLabel">0 / 100</span><span class="counter-ripple">+</span></button>
+          <div class="tasbeeh-actions"><button class="button button-outline" id="tasbeehMinus">− 1</button><button class="button button-outline" id="tasbeehReset" data-i18n="reset">Reset</button><button class="button button-green" id="tasbeehSave" data-i18n="finishSession">Finish session</button></div>
+          <p class="hint" id="tasbeehMessage" aria-live="polite">Your count is saved on this device.</p><div id="tasbeehHistoryList" class="tasbeeh-history"></div>
+        </article>
+        <aside class="panel tasbeeh-side"><div class="eyebrow" data-i18n="todayDhikr">TODAY'S REMEMBRANCE</div><h3 data-i18n="yourProgress">Your progress</h3><strong class="side-count" id="todayTasbeehTotal">0</strong><p data-i18n="repetitionsToday">repetitions today</p><div class="progress-track"><i id="tasbeehProgress"></i></div><div class="side-divider"></div><div class="eyebrow" data-i18n="quickPresets">QUICK PRESETS</div><div class="preset-list"><button data-preset="subhan">SubhanAllah <small>سُبْحَانَ اللَّهِ</small></button><button data-preset="hamd">Alhamdulillah <small>الْحَمْدُ لِلَّهِ</small></button><button data-preset="akbar">Allahu Akbar <small>اللَّهُ أَكْبَرُ</small></button><button data-preset="istighfar">Astaghfirullah <small>أَسْتَغْفِرُ اللَّهَ</small></button></div></aside>
+      </div>
+      <p class="notice" data-i18n="tasbeehNote">The counter is a personal helper. It does not prescribe a required number for any dhikr.</p>
+    </section>
+
+    <section class="page" id="page-worship">
+      <div class="section-heading"><div><div class="eyebrow" data-i18n="steadyRoutine">A STEADY ROUTINE</div><h2 data-i18n="worshipAndFasting">Worship & fasting</h2></div><span class="soft-chip" data-i18n="noPressure">Your pace, no pressure</span></div>
+      <div class="two-column">
+        <article class="panel"><div class="panel-heading"><div><div class="eyebrow" data-i18n="dailyGoals">DAILY GOALS</div><h3 data-i18n="buildGoodHabits">Build good habits</h3></div><button class="text-link" id="clearGoalsBtn" data-i18n="clearToday">Clear today</button></div><div id="fullGoals" class="goal-list"></div></article>
+        <article class="panel fasting-panel"><div class="panel-heading"><div><div class="eyebrow" data-i18n="fastingTracker">FASTING TRACKER</div><h3 data-i18n="markYourFast">Mark your fast</h3></div><span class="soft-chip" id="fastCountLabel">0 completed</span></div><p class="muted" data-i18n="fastingHelp">Choose a day below to mark a completed fast. You can change it later.</p><div id="fastingCalendar" class="fasting-calendar"></div><button class="button button-small button-outline" id="editRamadanDateFromCalendar" data-i18n="editRamadanDates">Edit Ramadan dates</button></article>
+      </div>
+      <article class="panel planner-panel"><div class="panel-heading"><div><div class="eyebrow" data-i18n="dailyReflection">DAILY REFLECTION</div><h3 data-i18n="yourDailyNotes">Your daily notes & intention</h3></div></div><textarea id="dailyNote" rows="4" placeholder="Write a dua, reflection or intention for today…"></textarea><button class="button button-green" id="saveDailyNote" data-i18n="saveNote">Save note</button><span id="noteMessage" class="hint"></span></article>
+    </section>
+
+    <section class="page" id="page-duas">
+      <div class="section-heading"><div><div class="eyebrow" data-i18n="rememberAndReflect">REMEMBER & REFLECT</div><h2 data-i18n="duasAndAdhkar">Duas & adhkar</h2></div><span class="soft-chip" data-i18n="quranicAndReferenced">Quranic and referenced supplications</span></div>
+      <div class="dua-grid" id="duaGrid"></div>
+    </section>
+
+    <section class="page" id="page-tools">
+      <div class="section-heading"><div><div class="eyebrow" data-i18n="helpfulExtras">HELPFUL EXTRAS</div><h2 data-i18n="toolsAndSettings">Tools & settings</h2></div></div>
+      <div class="tools-grid">
+        <article class="panel tool-panel"><div class="tool-heading"><span>⌖</span><div><h3 data-i18n="qiblaDirection">Qibla direction</h3><p class="muted" data-i18n="qiblaDesc">Find the direction towards the Kaaba in Makkah.</p></div></div><button class="button button-green" id="loadQiblaBtn" data-i18n="findDirection">Find direction</button><div id="qiblaResult" class="qibla-result"><div class="qibla-compass"><span>N</span><i id="qiblaNeedle">▲</i></div><strong id="qiblaDegrees">—°</strong><small id="qiblaText">Set your location to begin.</small><small id="qiblaHowTo" class="qibla-howto" data-i18n="qiblaHowTo">Bearing is measured clockwise from true north. This is not a live magnetic compass.</small></div></article>
+        <article class="panel tool-panel"><div class="tool-heading"><span>◇</span><div><h3 data-i18n="zakatCalculator">Zakat calculator</h3><p class="muted" data-i18n="zakatDesc">An illustrative 2.5% calculation in Pakistani rupees.</p></div></div><div class="zakat-fields"><label><span data-i18n="cashAndBank">Cash & bank balances (PKR)</span><input type="number" id="zCash" min="0" value="0"></label><label><span data-i18n="goldSilver">Gold & silver value (PKR)</span><input type="number" id="zMetal" min="0" value="0"></label><label><span data-i18n="businessAssets">Business goods & eligible investments (PKR)</span><input type="number" id="zTrade" min="0" value="0"></label><label><span data-i18n="deductibleDebts">Eligible immediate debts (PKR)</span><input type="number" id="zDebt" min="0" value="0"></label></div><div class="zakat-result"><span data-i18n="estimatedZakat">ESTIMATED ZAKAT</span><strong id="zakatValue">PKR 0</strong></div><p class="hint" data-i18n="zakatDisclaimer">This tool does not determine nisab, the lunar-year requirement, asset eligibility or individual rulings. Ask a qualified scholar.</p></article>
+        <article class="panel tool-panel"><div class="tool-heading"><span>☾</span><div><h3 data-i18n="ramadanDateSettings">Ramadan date settings</h3><p class="muted" data-i18n="ramadanDateDesc">Use the calculated date or enter the official local announcement.</p></div></div><label><span data-i18n="firstRamadanDay">First day of Ramadan</span><input type="date" id="ramadanStartInput"></label><label><span data-i18n="ramadanLength">Ramadan length</span><select id="ramadanLengthSelect"><option value="29">29 days</option><option value="30" selected>30 days</option></select></label><div class="tool-buttons"><button class="button button-green" id="saveRamadanSettings" data-i18n="saveDate">Save date</button><button class="button button-outline" id="useEstimatedDate" data-i18n="useEstimatedDate">Use calculated date</button></div></article>
+        <article class="panel tool-panel"><div class="tool-heading"><span>◫</span><div><h3 data-i18n="backupRestore">Backup & restore</h3><p class="muted" data-i18n="backupDesc">Move your saved progress to another phone or browser.</p></div></div><div class="tool-buttons"><button class="button button-green" id="exportBackup" data-i18n="downloadBackup">Download backup</button><label class="button button-outline file-button"><span data-i18n="restoreBackup">Restore backup</span><input type="file" id="importBackup" accept="application/json"></label></div><p id="backupMessage" class="hint" aria-live="polite"></p></article>
+      </div>
+      <article class="panel contact-panel"><div><div class="eyebrow" data-i18n="questionsSuggestions">QUESTIONS OR SUGGESTIONS?</div><h3 data-i18n="helpImprove">Help improve REHMAT E-RAMADAN.</h3><p class="muted" data-i18n="contactDescription">Found an issue or have an idea? Send a message or explore the source project.</p></div><div class="contact-links"><a class="button button-green" href="mailto:muhammad.maooz.dev@gmail.com?subject=REHMAT%20E-RAMADAN%20Feedback" data-i18n="emailDeveloper">Email the developer</a><a class="button button-outline" href="https://github.com/muhammad-maooz" target="_blank" rel="noopener noreferrer">GitHub profile ↗</a></div><small>muhammad.maooz.dev@gmail.com</small></article>
+    </section>
+
+    <footer class="footer"><div class="footer-brand">☾ REHMAT E-RAMADAN</div><p data-i18n="footerText">May your days be filled with peace, purpose and blessings.</p><div class="footer-sources"><a href="https://aladhan.com/prayer-times-api" target="_blank" rel="noopener noreferrer">Prayer & Hijri data</a><a href="https://alquran.cloud/api" target="_blank" rel="noopener noreferrer">Quran text & audio</a><a href="https://photon.komoot.io/" target="_blank" rel="noopener noreferrer">City search · OpenStreetMap</a><a href="https://mora.gov.pk/" target="_blank" rel="noopener noreferrer">Pakistan Ministry of Religious Affairs</a><a href="https://github.com/muhammad-maooz" target="_blank" rel="noopener noreferrer">Developer GitHub</a></div><small data-i18n="privacyFooter">No account is required. Your personal logs stay in this browser unless you export them.</small></footer>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
